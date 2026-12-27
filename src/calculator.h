@@ -2,7 +2,27 @@
 
 #include "raylib.h"
 #include <string>
-
+enum class ActionType{
+    Digit,
+    Decimal,
+    Add,
+    Subtract,
+    Multiply,
+    Divide,
+    Sin,
+    Cos,
+    Tan,
+    SquareRoot,
+    Square,
+    Cube,
+    ToggleSign,
+    Clear,
+    Equals
+};
+void AddDigit(const std::string & label);
+void AddDecimal();
+void Clear();
+void ToggleSign();
 class Button{
     std::string label;
     Vector2 position;
@@ -11,9 +31,10 @@ class Button{
     Color color;
     Color highlight_color;
     Color text_color;
+    ActionType action;
 public:
     Button(std::string label, Vector2 position, float radius,
-       Color color, int font_size, Color text_color,Color highlight_color){
+       Color color, int font_size, Color text_color,Color highlight_color,ActionType action){
         this->label=label;
         this->position=position;
         this->radius=radius;
@@ -21,6 +42,7 @@ public:
         this->font_size=font_size;
         this->text_color=text_color;
         this->highlight_color=highlight_color;
+        this->action=action;
        }
     void Draw(){
         Color current_color;
@@ -42,6 +64,32 @@ public:
     bool IsClicked(){
         return IsHovered()&& IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
     }
+    void Update(){
+        if (!IsClicked()) {
+            return;
+        }
 
+        switch (action) {
+            case ActionType::Digit:
+                AddDigit(label);
+                break;
+
+            case ActionType::Decimal:
+                AddDecimal();
+                break;
+
+            case ActionType::Clear:
+                Clear();
+                break;
+
+            case ActionType::ToggleSign:
+                ToggleSign();
+                break;
+
+            default:
+                break;
+        }
+    }
 };
 void DrawEverything();
+void UpdateEverything();

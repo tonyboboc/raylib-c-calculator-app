@@ -6,7 +6,7 @@ int main() {
 
     while (!WindowShouldClose()) {
         // Update
-
+        UpdateEverything();
         // Draw
         BeginDrawing();
         ClearBackground(BLACK);
