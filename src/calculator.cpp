@@ -112,7 +112,9 @@ void Operation(ActionType newoperation){
             break;
 
         case ActionType::Divide:
+            if(number!=0){
             savedValue /= number;
+            }
             break;
 
         default:
@@ -132,6 +134,13 @@ void Sin(){
 void Cos(){
     double number=std::stod(currentInput);
     number=std::cos(number);
+    std::ostringstream stream;
+    stream<<number;
+    currentInput=stream.str();
+}
+void Tan(){
+    double number=std::stod(currentInput);
+    number=std::tan(number);
     std::ostringstream stream;
     stream<<number;
     currentInput=stream.str();

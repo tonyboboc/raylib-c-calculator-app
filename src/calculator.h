@@ -28,6 +28,7 @@ void Clear();
 void ToggleSign();
 void Sin();
 void Cos();
+void Tan();
 class Button{
     std::string label;
     Vector2 position;
@@ -101,6 +102,12 @@ public:
                 break;
             case ActionType::Sin:
                 Sin();
+                break;
+            case ActionType::Cos:
+                Cos();
+                break;
+            case ActionType::Tan:
+                Tan();
                 break;
             default:
                 break;
