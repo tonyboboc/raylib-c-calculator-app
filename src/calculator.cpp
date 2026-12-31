@@ -1,9 +1,11 @@
 #include "calculator.h"
 #include <vector>
 #include <cmath>
+#include <sstream>
 
 static std::string currentInput = "0";
-
+static double savedValue = 0.0;
+static ActionType lastOperation = ActionType::None;
 static std::vector<Button> buttons = {
     // Row 1 - Scientific operations
     Button("sin",  {50, 150},  35, DARKBLUE, 20, WHITE, BLUE, ActionType::Sin),
@@ -72,7 +74,10 @@ void AddDigit(const std::string & label){
 
 }
 void AddDecimal(){
-    currentInput=currentInput+'.';
+    if(currentInput.find('.')== std::string::npos){
+        currentInput=currentInput+'.';
+    }
+    
 }
 void Clear(){
     currentInput="0";
@@ -86,4 +91,54 @@ void ToggleSign(){
     }else{
         currentInput.erase(0,1);
     }
+}
+void Operation(ActionType newoperation){
+    double number=std::stod(currentInput);
+    switch (lastOperation) {
+        case ActionType::None:
+            savedValue = number;
+            break;
+
+        case ActionType::Add:
+            savedValue += number;
+            break;
+
+        case ActionType::Subtract:
+            savedValue -= number;
+            break;
+
+        case ActionType::Multiply:
+            savedValue *= number;
+            break;
+
+        case ActionType::Divide:
+            savedValue /= number;
+            break;
+
+        default:
+            break;
+    }
+
+    lastOperation = newoperation;
+    currentInput = "0";
+}
+void Sin(){
+    double number=std::stod(currentInput);
+    number=std::sin(number);
+    std::ostringstream stream;
+    stream<<number;
+    currentInput=stream.str();
+}
+void Cos(){
+    double number=std::stod(currentInput);
+    number=std::cos(number);
+    std::ostringstream stream;
+    stream<<number;
+    currentInput=stream.str();
+}
+void Equals(){
+    Operation(ActionType::None);
+    std::ostringstream stream;
+    stream<<savedValue;
+    currentInput=stream.str();
 }

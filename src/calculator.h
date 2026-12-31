@@ -17,12 +17,17 @@ enum class ActionType{
     Cube,
     ToggleSign,
     Clear,
-    Equals
+    Equals,
+    None
 };
+void Equals();
+void Operation(ActionType newoperation);
 void AddDigit(const std::string & label);
 void AddDecimal();
 void Clear();
 void ToggleSign();
+void Sin();
+void Cos();
 class Button{
     std::string label;
     Vector2 position;
@@ -85,7 +90,18 @@ public:
             case ActionType::ToggleSign:
                 ToggleSign();
                 break;
-
+            case ActionType::Add:
+            case ActionType::Subtract:
+            case ActionType::Multiply:
+            case ActionType::Divide:
+                Operation(action);
+                break;
+            case ActionType::Equals:
+                Equals();
+                break;
+            case ActionType::Sin:
+                Sin();
+                break;
             default:
                 break;
         }
