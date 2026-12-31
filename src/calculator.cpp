@@ -145,6 +145,27 @@ void Tan(){
     stream<<number;
     currentInput=stream.str();
 }
+void Sqrt(){
+    double number=std::stod(currentInput);
+    number=std::sqrt(number);
+    std::ostringstream stream;
+    stream<<number;
+    currentInput=stream.str();
+}
+void Square(){
+    double number=std::stod(currentInput);
+    number=number*number;
+    std::ostringstream stream;
+    stream<<number;
+    currentInput=stream.str();
+}
+void Cube(){
+    double number=std::stod(currentInput);
+    number=number*number*number;
+    std::ostringstream stream;
+    stream<<number;
+    currentInput=stream.str();
+}
 void Equals(){
     Operation(ActionType::None);
     std::ostringstream stream;

@@ -29,6 +29,9 @@ void ToggleSign();
 void Sin();
 void Cos();
 void Tan();
+void Sqrt();
+void Cube();
+void Square();
 class Button{
     std::string label;
     Vector2 position;
@@ -108,6 +111,15 @@ public:
                 break;
             case ActionType::Tan:
                 Tan();
+                break;
+            case ActionType::SquareRoot:
+                Sqrt();
+                break;
+            case ActionType::Cube:
+                Cube();
+                break;
+            case ActionType::Square:
+                Square();
                 break;
             default:
                 break;
